@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.keyforge.cloudphone2k'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.keyforge.cloudphone2k"
+        minSdk 21
+        targetSdk 34          // Android 14
+        versionCode 1
+        versionName "1.0-2K"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 默认用 debug 签名也能装；正式签名见 README
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildToolsVersion "34.0.0"
+}
+
+dependencies {
+    // 纯 android.app 实现，无第三方依赖，构建最稳
+}
